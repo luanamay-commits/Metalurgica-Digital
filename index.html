@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Metalúrgica Digital</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- Opcoes dos modos -->
+    <input type="radio" name="modo" id="tecnico" hidden>
+    <input type="radio" name="modo" id="engenheiro" hidden>
+
+    <header>
+        <h1>Metalúrgica Digital</h1>
+        <p>Monitoramento e Controle Industrial</p>
+
+        <div class="modos">
+            <label for="tecnico">Modo Técnico</label>
+            <label for="engenheiro">Modo Engenheiro - Turno 02</label>
+        </div>
+
+        <nav>
+            <a href="#monitoramento">Monitoramento</a>
+            <a href="#detalhes">Detalhes dos Robôs</a>
+            <a href="#ordens">Ordens de Serviço</a>
+            <a href="#comunicados">Comunicados</a>
+        </nav>
+    </header>
+
+    <main id="monitoramento">
+
+        <h2>Monitoramento da Produção</h2>
+        <p class="texto">Veja como estão funcionando os equipamentos da fábrica.</p>
+
+        <div class="alerta">
+            <h3>Alerta importante!</h3>
+            <h3>Robô de Solda KUKA KR-210</h3>
+            <p>A temperatura do transformador está muito alta (94°C).</p>
+            <p>O equipamento está com bloqueio automático.</p>
+
+            <a href="#detalhes-r01" class="botao">Inspecionar Robô</a>
+            <a href="#ordens" class="botao vermelho">Abrir OS Urgente</a>
+        </div>
+
+        <h2>Resumo da Produção</h2>
+
+        <div class="indicadores">
+
+            <div class="caixa">
+                <h3>Eficiência da Planta</h3>
+                <h2>78,4%</h2>
+                <p>Desempenho geral da produção.</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Ativos em Operação</h3>
+                <h2>02</h2>
+                <p>Máquinas funcionando normalmente.</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Alertas Preventivos</h3>
+                <h2>02</h2>
+                <p>Máquinas precisam de atenção.</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Falhas Críticas</h3>
+                <h2>02</h2>
+                <p>Máquinas precisam de manutenção.</p>
+            </div>
+
+        </div>
+
+        <div class="pesquisa">
+            <h2>Equipamentos da Fábrica</h2>
+            <p>Confira a situação das máquinas.</p>
+
+            <label>Pesquisar equipamento:</label>
+            <input type="text" placeholder="Digite o nome da máquina">
+
+            <label>Escolha o setor:</label>
+            <select>
+                <option>Todos os setores</option>
+                <option>Soldagem</option>
+                <option>Prensagem</option>
+                <option>Montagem</option>
+            </select>
+        </div>
+
+        <h2 id="detalhes">Lista de Equipamentos</h2>
+
+        <div class="equipamentos">
+
+            <div class="maquina">
+                <h3>Robô de Solda KUKA KR-210</h3>
+                <p>Código: R-01</p>
+                <p class="falha">Falha Crítica</p>
+                <p>Setor: Soldagem</p>
+
+                <p>Temperatura elevada no transformador de solda. O bloqueio automático foi acionado.</p>
+
+                <div class="dados">
+                    <p>Temperatura: 94°C</p>
+                    <p>OEE: 41%</p>
+                    <p>Vibração: 4,7</p>
+                </div>
+
+                <a href="#detalhes-r01" class="botao">Ver detalhes</a>
+                <a href="#ordens" class="botao vermelho">Abrir OS</a>
+
+                <div class="detalhes" id="detalhes-r01">
+                    <h3>Detalhes do equipamento</h3>
+                    <p>Modelo: KUKA KR-210</p>
+                    <p>Status: Falha Crítica</p>
+                    <p>Necessita de inspeção da manutenção.</p>
+                </div>
+            </div>
+
+            <div class="maquina">
+                <h3>Robô de Solda MIG ABB IRB 2600</h3>
+                <p>Código: R-02</p>
+                <p class="atencao">Atenção</p>
+                <p>Setor: Soldagem</p>
+
+                <p>O sensor identificou aumento de temperatura. É necessário fazer uma inspeção.</p>
+
+                <div class="dados">
+                    <p>Temperatura: 76°C</p>
+                    <p>OEE: 83%</p>
+                    <p>Vibração: 3,1</p>
+                </div>
+
+                <a href="#detalhes-r02" class="botao">Ver detalhes</a>
+                <a href="#ordens" class="botao abrir">Abrir OS</a>
+
+                <div class="detalhes" id="detalhes-r02">
+                    <h3>Detalhes do equipamento</h3>
+                    <p>Modelo: ABB IRB 2600</p>
+                    <p>Status: Atenção</p>
+                    <p>Necessita de inspeção preventiva.</p>
+                </div>
+            </div>
+
+            <div class="maquina">
+                <h3>Prensa Hidráulica Schuler 800T</h3>
+                <p>Código: P-01</p>
+                <p class="falha">Falha Crítica</p>
+                <p>Setor: Prensagem</p>
+
+                <p>O equipamento apresenta falha no sistema hidráulico e precisa de inspeção.</p>
+
+                <div class="dados">
+                    <p>Temperatura: 87°C</p>
+                    <p>OEE: 54%</p>
+                    <p>Vibração: 4,1</p>
+                </div>
+
+                <a href="#detalhes-p01" class="botao">Ver detalhes</a>
+                <a href="#ordens" class="botao vermelho">Abrir OS</a>
+
+                <div class="detalhes" id="detalhes-p01">
+                    <h3>Detalhes do equipamento</h3>
+                    <p>Modelo: Schuler 800T</p>
+                    <p>Status: Falha Crítica</p>
+                    <p>Necessita de inspeção do sistema hidráulico.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <section id="ordens">
+            <h2>Ordens de Serviço</h2>
+
+            <div class="pesquisa">
+                <p>Ordens de serviço que precisam de atendimento:</p>
+                <p>R-01 - Inspeção urgente do transformador.</p>
+                <p>R-02 - Inspeção preventiva de temperatura.</p>
+                <p>P-01 - Verificação do sistema hidráulico.</p>
+            </div>
+        </section>
+
+        <section id="comunicados">
+            <h2>Comunicados</h2>
+
+            <div class="pesquisa">
+                <p>Os equipamentos com falha crítica precisam de inspeção da equipe de manutenção.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Metalúrgica Digital - Monitoramento Industrial</p>
+    </footer>
+
+</body>
+</html>
